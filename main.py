@@ -1,13 +1,18 @@
-"""Entry for make.fun: Grandma's Funniest One-Liner."""
+"""Grandma one-liner entry: one line, under 120 characters."""
 import os
 from pathlib import Path
 
-LINE = 'Come for soup, darling; leave with leftovers, life advice, and a container I expect back washed.'
+ENTRY = (
+    "Come for soup, darling; leave with leftovers, life advice, "
+    "and a container I expect back washed."
+)
 
-def write_entry():
-    folder = Path(os.getenv("MAKEFUN_OUTPUT_DIR", "/output"))
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+
+def main() -> None:
+    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+
 
 if __name__ == "__main__":
-    write_entry()
+    main()
